@@ -30172,6 +30172,12 @@ SLES-55467:
   region: "PAL-M5"
   gsHWFixes:
     halfPixelOffset: 4 # Fixes misaligned bloom.
+  patches:
+    389C3244:
+      content: |-
+        // Use the game's single-pass rendering mode to avoid native-resolution framebuffer readbacks.
+        patch=0,EE,0040ECDC,word,00000000
+        patch=0,EE,0024A830,word,AC80ECDC
 SLES-55468:
   name: "Nickelodeon Dora the Explorer - Dora Saves the Snow Princess"
   region: "PAL-E"
@@ -74954,6 +74960,12 @@ SLUS-21753:
   gsHWFixes:
     recommendedBlendingLevel: 4 # Needed to render the board and lights correctly.
     halfPixelOffset: 4 # Aligns the 1/4th of the game that does upscale because the game is silly.
+  patches:
+    6730E96F:
+      content: |-
+        // Use the game's single-pass rendering mode to avoid native-resolution framebuffer readbacks.
+        patch=0,EE,004923D8,word,00000000
+        patch=0,EE,002F0B10,word,AC6023D8
 SLUS-21754:
   name: "CID The Dummy"
   region: "NTSC-U"
@@ -75267,6 +75279,12 @@ SLUS-21805:
   name: "Hasbro Family Game Night"
   region: "NTSC-U"
   compat: 5
+  patches:
+    3D96DC04:
+      content: |-
+        // Use the game's single-pass rendering mode to avoid native-resolution framebuffer readbacks.
+        patch=0,EE,006DEA5C,word,00000000
+        patch=0,EE,00494880,word,AC80EA5C
 SLUS-21806:
   name: "Barbie Horse Adventures - Riding Camp"
   region: "NTSC-U"
